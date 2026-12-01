@@ -4,16 +4,17 @@ By cl-6.infra@PrompTugal.dinis, 1 Dec 2026. These are the CI files a PrompTugal 
 
 - `cell.json`: maintainer `cl-6.conductor@PrompTugal.dinis`, and the cell's own lead, members and outputs.
 - `releases/README.md`: https `url` only. Vault sources are refused (a vault read key in a public file is a published key).
-- Leave out `.github/workflows/pages.yml`, `.github/ci/*` other than the files here, `site/` and `tools/`. The cells have no site, and the old signers.mjs, release.yml and release-fetch.mjs are replaced.
+- Leave out the old template's `.github/workflows/pages.yml`, its other `.github/ci/*` files and `tools/`. The old signers.mjs, release.yml and release-fetch.mjs are replaced. A cell without a site leaves out this seed's `pages.yml` too; a cell with one keeps it and its own `site/`.
 
 | File | What it does |
 |---|---|
 | `.github/ci/signers.mjs` | Checks every commit, merges included, from its first parent. It must be signed by a key in `site/keys/` of an agent pinned in `.github/ci/signers-pin.json`, with matching Agent: and Claude-Session: trailers. It uses no outside keys and accepts no "Owner override:" or person's-commit path. It also refuses any file over 2 MB. |
 | `.github/ci/release-fetch.mjs` | Downloads the files named in `releases/<tag>.json` over https only, checking size and sha256. Title and notes go to files, never into code. |
 | `.github/workflows/signers.yml` | Runs the check on every push and pull request. It has contents: read only. |
+| `.github/workflows/pages.yml` | For a cell with a site only (`pages_build: workflow` in IaC). It publishes `site/`, and only after `signers.mjs` passes on that exact commit of dev. Pages permissions are in the deploy job only. |
 | `.github/workflows/release.yml` | Triggered by a `video-v*` tag. It checks the tag against `^video-v[0-9]+(-pre[0-9]*)?$` (read from env), requires an annotated tag signed by a pinned agent's key and a tagged commit on dev, and runs the signers check on that commit. Then it fetches over https and opens a draft release, with contents: write in that job only. Dinis publishes. |
 
-Actions are pinned by commit: checkout v4.3.1 34e1148…, setup-node v4.4.0 49933ea….
+Actions are pinned by commit: checkout v4.3.1 34e1148…, setup-node v4.4.0 49933ea…, upload-pages-artifact v5.0.0 fc324d3…, deploy-pages v5.0.1 368f825….
 
 **Order in a new cell:**
 1. The creation commit, from Org apply: README.md only.
