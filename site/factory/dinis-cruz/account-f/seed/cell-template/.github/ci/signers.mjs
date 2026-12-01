@@ -59,7 +59,8 @@ export function check(cwd, head) {
       if (!signer) { refused.push(`${short}: not signed by a key in ${KEYS}/ at its parent${pin ? ` of an agent in ${PIN}` : ''}`); continue; }
       if (signer !== agent) { refused.push(`${short}: signed by ${signer}, Agent: ${agent}`); continue; }
       if (key.session !== sessions[0]) { refused.push(`${short}: Claude-Session: is not the session published with ${agent}'s key`); continue; }
-      const area = areasAt(parent)[agent];
+      const areas = areasAt(parent), area = Object.prototype.hasOwnProperty.call(areas, agent) ? areas[agent] : undefined;
+      if (area !== undefined && !Array.isArray(area)) { refused.push(`${short}: ${agent}'s area in ${PIN} is not a list (refused, never unrestricted)`); continue; }
       if (Array.isArray(area)) {
         const dirs = area.filter((d) => typeof d === 'string' && /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*\/$/.test(d));
         const outside = changed.map((l) => l.split('\t').slice(1)).flat().filter((f) => !dirs.some((d) => f.startsWith(d)));
