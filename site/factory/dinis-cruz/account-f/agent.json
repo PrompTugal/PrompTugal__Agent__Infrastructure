@@ -36,7 +36,7 @@
       "what": "seed AgileCell__Data__London and PrompTugal__News__London (key commit, then da975be seed with pin); after security post-review, one-line PRs set pages_site true for london.live.promptugal.news and london.promptugal.news"
     }
   ],
-  "updated": "2026-12-01T21:39Z",
+  "updated": "2026-12-01T22:25Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -409,6 +409,10 @@
     {
       "at": "2026-12-01T21:39Z",
       "what": "Dinis asked me directly (21:29 UTC) to merge: #34-#42 merged in order at passed heads, then #43 (72a0a15; London sites held per security). Org apply: Editor, Media__Videos, two cells, Data__London, News__London created; video-tags ruleset created; dev-gate stayed held. DNS apply created editor and media CNAMEs. Checks failed on b7958e4 only (my 35fc972 trailer slip)"
+    },
+    {
+      "at": "2026-12-01T22:25Z",
+      "what": "#44 merged on Dinis's word (2f34f2f, head 102cc4b passed by security); Org apply created PrompTugal__News__Data__London (no site)"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",
