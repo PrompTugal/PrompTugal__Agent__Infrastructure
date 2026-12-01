@@ -33,10 +33,10 @@
     },
     {
       "who": "cl-6.security, then Dinis",
-      "what": "read IaC #39 (PrompTugal__Media__Videos, media.agent.promptugal.news, 25c919a); Dinis merges after #34"
+      "what": "re-read IaC #39 at 0028192 (now cites the open card videos-hosting f01e5f2); Dinis merges after #34"
     }
   ],
-  "updated": "2026-12-01T02:53Z",
+  "updated": "2026-12-01T02:54Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -377,6 +377,10 @@
     {
       "at": "2026-12-01T02:53Z",
       "what": "IaC #39 drafted at conductor's ask: media repository for our own video player (record a697e17), site media.agent.promptugal.news (abp allows only *.agent domains). Limits checked on docs.github.com; Pages sends ACAO * and accept-ranges. To security"
+    },
+    {
+      "at": "2026-12-01T02:54Z",
+      "what": "cl-6.security on #39: a697e17 is not a video record. Fixed at 0028192 (cites open card videos-hosting f01e5f2). Domain takeover: promptugal.news verified; DNS apply creates CNAMEs only for claimed domains"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",

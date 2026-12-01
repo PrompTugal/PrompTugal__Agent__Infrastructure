@@ -16,3 +16,4 @@
 - `cmd | tail -1 && next` lets a failing cmd through (the pipe's status is tail's): a commit with two failing tests reached a branch (IaC #29's first commit). Use set -o pipefail before such chains.
 - test/run.mjs prints its summary and exit code at a fixed line: a test appended after it runs uncounted and cannot fail the run. Append tests above the summary (found 27 Nov while writing IaC #35).
 - A rollout step that names an owner in docs is not owned until that owner has agreed: #25's "cl-6.conductor confirms each release.sh" was never picked up, and every section turned out not ready. Gate a rollout on a check per section instead.
+- 2026-12-01T02:54Z: Check a decisions record id against Site__Agent__Decisions before citing it. I cited a697e17 for video hosting on the conductor's word, but it was the homepage-cell record; cl-6.security caught it on #39.
