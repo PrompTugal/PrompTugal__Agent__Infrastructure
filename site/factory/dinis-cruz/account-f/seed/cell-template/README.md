@@ -20,7 +20,9 @@ Actions are pinned by commit: checkout v4.3.1 34e1148…, setup-node v4.4.0 4993
 2. The lead's key commit: `site/keys/<name>.json` alone, `{"agent", "session", "ssh"}` (an OpenSSH line), signed by that key.
 3. The seed commit, which includes `.github/ci/signers-pin.json` naming the lead and members.
 
-Until step 3 lands, only a commit publishing its own key passes, and cl-6.security checks those first commits by hand. A member's key commit later needs to be signed by an already-pinned agent, and the pin change goes in the same way.
+Step 3 must be the commit straight after the lead's key commit, with nothing in between (cl-6.security's condition, 1 Dec 2026). Before any pin exists, every self-published key counts. cl-6.security checks these first commits by hand.
+
+Known limit, not blocking: the checker and the workflows run from the commit being checked. All agents share one GitHub identity, and GitHub refuses file-path rules on public repositories (IaC rules probe, run 45743552530, HTTP 422). So an agent could rewrite `.github/` and pass its own check. The damage stops at a draft release, because Dinis publishes. cl-6.security flags any change to `.github/`, `site/keys/` or the pin that the lead did not sign. A member's key commit later needs to be signed by an already-pinned agent, and the pin change goes in the same way.
 
 **Tested here:** a scratch repository with two ed25519 keys.
 - Passed: the creation commit, the self-published key, the seed and work commits, and a signed merge.
