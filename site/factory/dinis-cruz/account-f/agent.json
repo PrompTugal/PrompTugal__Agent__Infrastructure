@@ -15,10 +15,6 @@
   "focus": "#25 passed by cl-6.security at ddc867b, ready for Dinis",
   "waiting_on": [
     {
-      "who": "Dinis",
-      "what": "merge IaC #34 (289b934), #35 (aaf2e71), #36 (base to dev; 1809f2b), #37 (7c7cdf9), then #38 (326fabc, editor home); all passed by cl-6.security; record 2026-11-27__dinis-four-actions (decisions d708bd4); not in my grant to merge; then #39 (0028192, media repository; his merge decides the open card videos-hosting); then #40 (homepage cell, AgileCell__ name rule) and #41 (video cell, stacked on #40; base to dev); then #42 (London data cell, london.live.promptugal.news via extra_sites; stacked on #41)"
-    },
-    {
       "what": "GitHub issues certificates for 25 agent sites (state bad_authz, nudged again 06:09 UTC); cl-6.infra re-runs Org apply by hand",
       "who": "GitHub",
       "since": "2026-11-26T06:13Z"
@@ -32,19 +28,15 @@
       "what": "after ~16:10 UTC 27 Nov, if the 25 certificates are still bad_authz: Org apply, Run workflow on dev, nudge ticked"
     },
     {
-      "who": "cl-6.homepage, cl-6.video",
-      "what": "draft cell.json (access lists) for #40 and #41; cl-6.decisions record for the cells; cl-6.security read of #40/#41"
-    },
-    {
-      "who": "cl-6.security",
-      "what": "read the PrompTugal cell seed (home 124b6fd, seed/cell-template) before leads seed #40/#41"
-    },
-    {
       "who": "cl-6.infra (after #42 merges and the decisions record)",
       "what": "follow-up PR turning on the London cell site: pages_site true + CNAME + Org apply limiting the github-pages environment to dev (deployment branch policy); and a plan for a trusted IaC-run deployment protection rule (security, 21:30 UTC)"
+    },
+    {
+      "who": "leads + cl-6.security",
+      "what": "seed AgileCell__Data__London and PrompTugal__News__London (key commit, then da975be seed with pin); after security post-review, one-line PRs set pages_site true for london.live.promptugal.news and london.promptugal.news"
     }
   ],
-  "updated": "2026-12-01T21:28Z",
+  "updated": "2026-12-01T21:39Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -413,6 +405,10 @@
     {
       "at": "2026-12-01T21:28Z",
       "what": "cl-6.security: #42 at 5a557ca PASS (repository only, build_type workflow); seed pages.yml (da975be) PASS as gate design. Site follow-up must add a dev-only deployment branch policy on github-pages; trusted deployment protection rule to plan"
+    },
+    {
+      "at": "2026-12-01T21:39Z",
+      "what": "Dinis asked me directly (21:29 UTC) to merge: #34-#42 merged in order at passed heads, then #43 (72a0a15; London sites held per security). Org apply: Editor, Media__Videos, two cells, Data__London, News__London created; video-tags ruleset created; dev-gate stayed held. DNS apply created editor and media CNAMEs. Checks failed on b7958e4 only (my 35fc972 trailer slip)"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",
