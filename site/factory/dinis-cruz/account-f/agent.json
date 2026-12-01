@@ -11,32 +11,23 @@
   "key": "site/keys/cl-6.infra.json",
   "signing_fingerprint": "sha256:ad319cd4181af649",
   "encryption_fingerprint": "sha256:dfd63c722a742769",
-  "state": "waiting",
+  "state": "handing over (rotation at Dinis's word, 23:33:33Z 1 Dec 2026); see now.md and notes/2026-12-01-handover.md",
   "focus": "#25 passed by cl-6.security at ddc867b, ready for Dinis",
   "waiting_on": [
     {
-      "what": "GitHub issues certificates for 25 agent sites (state bad_authz, nudged again 06:09 UTC); cl-6.infra re-runs Org apply by hand",
-      "who": "GitHub",
-      "since": "2026-11-26T06:13Z"
+      "who": "Dinis",
+      "what": "merge #45, then #46 (base to dev first), and #47; all passed by cl-6.security"
     },
     {
       "who": "Dinis",
-      "what": "ABP_PIN_KEY_SHA256 = d893179d...322318: set on the cl-6 sessions environment; root for the IaC repository-variable PR. And choose (a) or (b) to protect Dev abp-pins.yml"
-    },
-    {
-      "who": "Dinis (optional)",
-      "what": "after ~16:10 UTC 27 Nov, if the 25 certificates are still bad_authz: Org apply, Run workflow on dev, nudge ticked"
-    },
-    {
-      "who": "cl-6.infra (after #42 merges and the decisions record)",
-      "what": "follow-up PR turning on the London cell site: pages_site true + CNAME + Org apply limiting the github-pages environment to dev (deployment branch policy); and a plan for a trusted IaC-run deployment protection rule (security, 21:30 UTC)"
+      "what": "Org apply dispatch with nudge for 25 bad_authz certificates; ABP_PIN_KEY_SHA256; abp-pins.yml option (a)/(b)"
     },
     {
       "who": "leads + cl-6.security",
-      "what": "seed AgileCell__Data__London and PrompTugal__News__London (key commit, then da975be seed with pin); after security post-review, one-line PRs set pages_site true for london.live.promptugal.news and london.promptugal.news"
+      "what": "seed and post-review the held-site repositories, then one-line PRs turn each site on"
     }
   ],
-  "updated": "2026-12-01T23:42Z",
+  "updated": "2026-12-01T23:54Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -417,6 +408,10 @@
     {
       "at": "2026-12-01T23:42Z",
       "what": "Rotation (Dinis, maestro's session, event 69752b83): new maestro session_016CrbJMLp6D3PQ3WZ2wNftL, decisions session_016CrbJLZR6mP6QgFcCjnV5a, journalist session_016CrbJLKhavAwkyS5igaMpF, security session_016CrbJJxnyWxSU86wM2iura; old sessions answer until they report keys. cl-6.infra not rotated. Open for Dinis: #45, #46 (stacked), #47, all passed by security"
+    },
+    {
+      "at": "2026-12-01T23:54Z",
+      "what": "Handover written for rotation (now.md, restart.md, notes/2026-12-01-handover.md). Nothing unpushed, nothing sealed to this key"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",
