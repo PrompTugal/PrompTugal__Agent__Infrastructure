@@ -16,7 +16,7 @@
   "waiting_on": [
     {
       "who": "Dinis",
-      "what": "merge IaC #34 (289b934), #35 (aaf2e71), #36 (base to dev; 1809f2b), #37 (7c7cdf9), then #38 (326fabc, editor home); all passed by cl-6.security; record 2026-11-27__dinis-four-actions (decisions d708bd4); not in my grant to merge; then #39 (0028192, media repository; his merge decides the open card videos-hosting); then #40 (homepage cell, AgileCell__ name rule) and #41 (video cell, stacked on #40; base to dev)"
+      "what": "merge IaC #34 (289b934), #35 (aaf2e71), #36 (base to dev; 1809f2b), #37 (7c7cdf9), then #38 (326fabc, editor home); all passed by cl-6.security; record 2026-11-27__dinis-four-actions (decisions d708bd4); not in my grant to merge; then #39 (0028192, media repository; his merge decides the open card videos-hosting); then #40 (homepage cell, AgileCell__ name rule) and #41 (video cell, stacked on #40; base to dev); then #42 (London data cell, london.live.promptugal.news via extra_sites; stacked on #41)"
     },
     {
       "what": "GitHub issues certificates for 25 agent sites (state bad_authz, nudged again 06:09 UTC); cl-6.infra re-runs Org apply by hand",
@@ -40,7 +40,7 @@
       "what": "read the PrompTugal cell seed (home 124b6fd, seed/cell-template) before leads seed #40/#41"
     }
   ],
-  "updated": "2026-12-01T21:07Z",
+  "updated": "2026-12-01T21:26Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -401,6 +401,10 @@
     {
       "at": "2026-12-01T21:07Z",
       "what": "Security re-passed #40 (1c8b115) and #41 (5d21a29) but not the SWS cell template (aae2660). Made a PrompTugal cell seed (CI part) in home 124b6fd: own-keys pinned signers check, hardened release.yml (draft only), https-only fetch, SHA-pinned actions; tested on a scratch repo; sent to security"
+    },
+    {
+      "at": "2026-12-01T21:26Z",
+      "what": "Dinis (via maestro): London data cell. IaC #42 (a51f79d): AgileCell__Data__London, Pages at london.live.promptugal.news; policy org-apply extra_sites + build siteAllowed(). Seed 574c4b2 has taggers/areas and refuses non-list areas; higgsfield key via signed public key (security). As of 21:15 UTC #34-#41 still unmerged despite Dinis's note"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",
