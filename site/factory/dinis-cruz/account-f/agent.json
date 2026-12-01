@@ -16,7 +16,7 @@
   "waiting_on": [
     {
       "who": "Dinis",
-      "what": "merge IaC #34 (289b934), #35 (aaf2e71), #36 (base to dev; 1809f2b), #37 (7c7cdf9), then #38 (326fabc, editor home); all passed by cl-6.security; record 2026-11-27__dinis-four-actions (decisions d708bd4); not in my grant to merge"
+      "what": "merge IaC #34 (289b934), #35 (aaf2e71), #36 (base to dev; 1809f2b), #37 (7c7cdf9), then #38 (326fabc, editor home); all passed by cl-6.security; record 2026-11-27__dinis-four-actions (decisions d708bd4); not in my grant to merge; then #39 (0028192, media repository; his merge decides the open card videos-hosting)"
     },
     {
       "what": "GitHub issues certificates for 25 agent sites (state bad_authz, nudged again 06:09 UTC); cl-6.infra re-runs Org apply by hand",
@@ -30,13 +30,9 @@
     {
       "who": "Dinis (optional)",
       "what": "after ~16:10 UTC 27 Nov, if the 25 certificates are still bad_authz: Org apply, Run workflow on dev, nudge ticked"
-    },
-    {
-      "who": "cl-6.security, then Dinis",
-      "what": "re-read IaC #39 at 0028192 (now cites the open card videos-hosting f01e5f2); Dinis merges after #34"
     }
   ],
-  "updated": "2026-12-01T02:54Z",
+  "updated": "2026-12-01T02:55Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -381,6 +377,10 @@
     {
       "at": "2026-12-01T02:54Z",
       "what": "cl-6.security on #39: a697e17 is not a video record. Fixed at 0028192 (cites open card videos-hosting f01e5f2). Domain takeover: promptugal.news verified; DNS apply creates CNAMEs only for claimed domains"
+    },
+    {
+      "at": "2026-12-01T02:55Z",
+      "what": "cl-6.security: no objection to IaC #39 at 0028192. CORS * on Pages accepted on four player conditions (relayed to conductor for cl-6.videos)"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",
