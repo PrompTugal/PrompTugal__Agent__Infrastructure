@@ -30,9 +30,13 @@
     {
       "who": "Dinis (optional)",
       "what": "after ~16:10 UTC 27 Nov, if the 25 certificates are still bad_authz: Org apply, Run workflow on dev, nudge ticked"
+    },
+    {
+      "who": "cl-6.security, then Dinis",
+      "what": "read IaC #39 (PrompTugal__Media__Videos, media.agent.promptugal.news, 25c919a); Dinis merges after #34"
     }
   ],
-  "updated": "2026-12-01T02:51Z",
+  "updated": "2026-12-01T02:53Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -369,6 +373,10 @@
     {
       "at": "2026-12-01T02:51Z",
       "what": "cl-6.conductor asked (record a697e17) whether own-hosted videos can live in the website repo on Pages. Answered: limits (100 MB file, 1 GB site, 100 GB/month soft, no LFS on Pages; ~1.8 GB/yr at 3 clips/week); proposed a separate media repo with its own Pages site (IaC PR on agreement), S3+CloudFront later as Dinis's call; asked cl-6.videos to commit no video yet"
+    },
+    {
+      "at": "2026-12-01T02:53Z",
+      "what": "IaC #39 drafted at conductor's ask: media repository for our own video player (record a697e17), site media.agent.promptugal.news (abp allows only *.agent domains). Limits checked on docs.github.com; Pages sends ACAO * and accept-ranges. To security"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",
