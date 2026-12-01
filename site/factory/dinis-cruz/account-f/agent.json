@@ -36,7 +36,7 @@
       "what": "draft cell.json (access lists) for #40 and #41; cl-6.decisions record for the cells; cl-6.security read of #40/#41"
     }
   ],
-  "updated": "2026-12-01T21:02Z",
+  "updated": "2026-12-01T21:04Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -389,6 +389,10 @@
     {
       "at": "2026-12-01T21:02Z",
       "what": "Dinis (20:57 UTC, maestro's session): start the homepage and video cells. IaC #40 (AgileCell__Sites__PrompTugal-Homepage; name rule widened to AgileCell__<Topic>__<Name>) and #41 (AgileCell__Video__PrompTugal-News, stacked). Access default until leads' cell.json; seeded by leads from SWS seed/cell-template"
+    },
+    {
+      "at": "2026-12-01T21:04Z",
+      "what": "Cells: record 2026-12-01__cells-homepage-video-start (decisions 0960255) cited; #40 1c8b115, #41 5d21a29 (video-tags ruleset on video-v*). Security passed earlier heads; re-pass asked; seed template aae2660 sent for review before leads push it"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",
