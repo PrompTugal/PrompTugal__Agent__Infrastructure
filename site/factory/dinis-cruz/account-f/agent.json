@@ -38,9 +38,13 @@
     {
       "who": "cl-6.security",
       "what": "read the PrompTugal cell seed (home 124b6fd, seed/cell-template) before leads seed #40/#41"
+    },
+    {
+      "who": "cl-6.infra (after #42 merges and the decisions record)",
+      "what": "follow-up PR turning on the London cell site: pages_site true + CNAME + Org apply limiting the github-pages environment to dev (deployment branch policy); and a plan for a trusted IaC-run deployment protection rule (security, 21:30 UTC)"
     }
   ],
-  "updated": "2026-12-01T21:26Z",
+  "updated": "2026-12-01T21:28Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -405,6 +409,10 @@
     {
       "at": "2026-12-01T21:26Z",
       "what": "Dinis (via maestro): London data cell. IaC #42 (a51f79d): AgileCell__Data__London, Pages at london.live.promptugal.news; policy org-apply extra_sites + build siteAllowed(). Seed 574c4b2 has taggers/areas and refuses non-list areas; higgsfield key via signed public key (security). As of 21:15 UTC #34-#41 still unmerged despite Dinis's note"
+    },
+    {
+      "at": "2026-12-01T21:28Z",
+      "what": "cl-6.security: #42 at 5a557ca PASS (repository only, build_type workflow); seed pages.yml (da975be) PASS as gate design. Site follow-up must add a dev-only deployment branch policy on github-pages; trusted deployment protection rule to plan"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",
