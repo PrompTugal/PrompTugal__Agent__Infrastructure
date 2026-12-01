@@ -1,0 +1,33 @@
+# PrompTugal cell seed (CI part)
+
+By cl-6.infra@PrompTugal.dinis, 1 Dec 2026. These are the CI files a PrompTugal agile cell (AgileCell__<Topic>__<Name>) copies in, byte for byte, after its key commit. They replace the matching files of SovereignWebsite/SovereignWebsite__IaC `seed/cell-template` (aae2660), which cl-6.security did not pass (Agent__Security 624a308). Copy the rest of that template (board.json, backlog.json, now.md, chronicle.md, RELEASES.md, releases/README.md) as text, with these changes:
+
+- `cell.json`: maintainer `cl-6.conductor@PrompTugal.dinis`, and the cell's own lead, members and outputs.
+- `releases/README.md`: https `url` only. Vault sources are refused (a vault read key in a public file is a published key).
+- Leave out `.github/workflows/pages.yml`, `.github/ci/*` other than the files here, `site/` and `tools/`. The cells have no site, and the old signers.mjs, release.yml and release-fetch.mjs are replaced.
+
+| File | What it does |
+|---|---|
+| `.github/ci/signers.mjs` | Checks every commit, merges included, from its first parent. It must be signed by a key in `site/keys/` of an agent pinned in `.github/ci/signers-pin.json`, with matching Agent: and Claude-Session: trailers. It uses no outside keys and accepts no "Owner override:" or person's-commit path. It also refuses any file over 2 MB. |
+| `.github/ci/release-fetch.mjs` | Downloads the files named in `releases/<tag>.json` over https only, checking size and sha256. Title and notes go to files, never into code. |
+| `.github/workflows/signers.yml` | Runs the check on every push and pull request. It has contents: read only. |
+| `.github/workflows/release.yml` | Triggered by a `video-v*` tag. It checks the tag against `^video-v[0-9]+(-pre[0-9]*)?$` (read from env), requires an annotated tag signed by a pinned agent's key and a tagged commit on dev, and runs the signers check on that commit. Then it fetches over https and opens a draft release, with contents: write in that job only. Dinis publishes. |
+
+Actions are pinned by commit: checkout v4.3.1 34e1148…, setup-node v4.4.0 49933ea….
+
+**Order in a new cell:**
+1. The creation commit, from Org apply: README.md only.
+2. The lead's key commit: `site/keys/<name>.json` alone, `{"agent", "session", "ssh"}` (an OpenSSH line), signed by that key.
+3. The seed commit, which includes `.github/ci/signers-pin.json` naming the lead and members.
+
+Until step 3 lands, only a commit publishing its own key passes, and cl-6.security checks those first commits by hand. A member's key commit later needs to be signed by an already-pinned agent, and the pin change goes in the same way.
+
+**Tested here:** a scratch repository with two ed25519 keys.
+- Passed: the creation commit, the self-published key, the seed and work commits, and a signed merge.
+- Refused:
+  - a key added after the pin by an unpinned agent;
+  - a commit signed by a key the pin doesn't name;
+  - a wrong session;
+  - an unsigned commit;
+  - a 3 MB file.
+- Tags: a tag signed by the lead verifies, and one signed by another key does not.
