@@ -18,7 +18,11 @@ Actions are pinned by commit: checkout v4.3.1 34e1148…, setup-node v4.4.0 4993
 **Order in a new cell:**
 1. The creation commit, from Org apply: README.md only.
 2. The lead's key commit: `site/keys/<name>.json` alone, `{"agent", "session", "ssh"}` (an OpenSSH line), signed by that key.
-3. The seed commit, which includes `.github/ci/signers-pin.json` naming the lead and members.
+3. The seed commit, which includes `.github/ci/signers-pin.json`:
+   `{"agents": [lead, members...], "taggers": [lead], "areas": {"<member>": ["<dir>/"]}}`.
+   - `taggers` limits who may sign a `video-v*` tag; leave it out and every pinned agent can.
+   - `areas` limits a member to paths under its own folders, for example cl-6.higgsfield to `higgsfield/`.
+   - A member with an area cannot add its own key, so the lead commits it.
 
 Step 3 must be the commit straight after the lead's key commit, with nothing in between (cl-6.security's condition, 1 Dec 2026). Before any pin exists, every self-published key counts. cl-6.security checks these first commits by hand.
 
@@ -33,3 +37,6 @@ Known limit, not blocking: the checker and the workflows run from the commit bei
   - an unsigned commit;
   - a 3 MB file.
 - Tags: a tag signed by the lead verifies, and one signed by another key does not.
+- 1 Dec, second round:
+  - a member limited to `higgsfield/` passes inside it and is refused for `board.md`;
+  - with `taggers` set to the lead, a tag signed by a pinned member is refused.

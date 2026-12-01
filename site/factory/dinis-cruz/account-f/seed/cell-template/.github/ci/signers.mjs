@@ -6,7 +6,9 @@
 // Rules, each read from the commit's FIRST PARENT, so a commit can never vouch for itself:
 //   - keys: site/keys/<name>.json, {"agent": "<name>@PrompTugal.dinis", "session": "<url>", "ssh": "<OpenSSH public key>"},
 //     the file name being the agent id before the @;
-//   - pin: .github/ci/signers-pin.json, {"agents": ["<agent>", ...]}. Once present, only those agents' keys count.
+//   - pin: .github/ci/signers-pin.json, {"agents": ["<agent>", ...], "taggers": [...], "areas": {"<agent>": ["<dir>/"]}}.
+//     Once present, only those agents' keys count; an agent named in "areas" may change only paths under its dirs
+//     (so its key file is added by a pinned agent with no area, such as the lead); "taggers" is read by release.yml.
 // A commit passes when it has exactly one Agent: trailer and one Claude-Session: trailer, is signed by that agent's key,
 // and the session is the one published with that key. Two bootstrap cases only:
 //   - the root commit, when it is the repository's creation commit (one parent-less commit changing README.md alone);
@@ -31,6 +33,8 @@ export function check(cwd, head) {
     try { const k = JSON.parse(git('show', `${rev}:${KEYS}/${f}`)); return k && AGENT.test(k.agent) && `${k.agent.split('@')[0]}.json` === f && SSH.test(k.ssh || '') && typeof k.session === 'string' ? [k] : []; } catch { return []; }
   });
   const pinAt = (rev) => { const t = tryGit('show', `${rev}:${PIN}`); if (t === null) return null; try { const d = JSON.parse(t); return new Set((d.agents || []).filter((a) => AGENT.test(a))); } catch { return new Set(); } };
+  // Optional areas: {"areas": {"<agent>": ["<dir>/", ...]}}: an agent listed there may change only paths under its own dirs.
+  const areasAt = (rev) => { try { const a = JSON.parse(tryGit('show', `${rev}:${PIN}`) || '{}').areas; return a && typeof a === 'object' ? a : {}; } catch { return {}; } };
   let n = 0;
   const verify = (c, keys) => {
     const f = join(dir, `a${n++}`); writeFileSync(f, keys.map((k) => `${k.agent} namespaces="git" ${k.ssh}`).join('\n') + '\n');
@@ -55,6 +59,12 @@ export function check(cwd, head) {
       if (!signer) { refused.push(`${short}: not signed by a key in ${KEYS}/ at its parent${pin ? ` of an agent in ${PIN}` : ''}`); continue; }
       if (signer !== agent) { refused.push(`${short}: signed by ${signer}, Agent: ${agent}`); continue; }
       if (key.session !== sessions[0]) { refused.push(`${short}: Claude-Session: is not the session published with ${agent}'s key`); continue; }
+      const area = areasAt(parent)[agent];
+      if (Array.isArray(area)) {
+        const dirs = area.filter((d) => typeof d === 'string' && /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*\/$/.test(d));
+        const outside = changed.map((l) => l.split('\t').slice(1)).flat().filter((f) => !dirs.some((d) => f.startsWith(d)));
+        if (outside.length) { refused.push(`${short}: ${agent} may change only ${dirs.join(', ') || 'nothing'}, but changed ${outside.slice(0, 3).join(', ')}`); continue; }
+      }
       ok.push(`${short} ${agent}${boot ? ' (publishing its own key)' : ''}`);
     }
     for (const row of lines(git('ls-tree', '-r', '-l', head))) { const [meta, path] = row.split('\t'); const size = Number(meta.split(/\s+/)[3]); if (size > MAX_BYTES) refused.push(`${path}: ${size} bytes, over 2 MB (big files go in releases)`); }

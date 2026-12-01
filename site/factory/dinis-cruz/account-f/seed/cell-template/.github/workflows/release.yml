@@ -43,7 +43,9 @@ jobs:
           C="$c" node --input-type=module -e '
             import { execFileSync } from "node:child_process"; import { writeFileSync } from "node:fs";
             const c = process.env.C, show = (p) => execFileSync("git", ["show", `${c}:${p}`], { encoding: "utf8" });
-            const pin = new Set(JSON.parse(show(".github/ci/signers-pin.json")).agents || []);
+            const doc = JSON.parse(show(".github/ci/signers-pin.json"));
+            // Who may sign a video-v* tag: "taggers" when the pin names them (they must also be pinned agents), else every pinned agent.
+            const pin = new Set((Array.isArray(doc.taggers) ? doc.taggers.filter((a) => (doc.agents || []).includes(a)) : doc.agents) || []);
             const files = execFileSync("git", ["ls-tree", "--name-only", `${c}:site/keys`], { encoding: "utf8" }).split("\n").filter(Boolean);
             const rows = files.map((f) => JSON.parse(show(`site/keys/${f}`))).filter((k) => pin.has(k.agent) && /^(ssh-ed25519|ecdsa-sha2-nistp256) [A-Za-z0-9+/=]+$/.test(k.ssh || "")).map((k) => `${k.agent} namespaces="git" ${k.ssh}`);
             if (!rows.length) { console.error("no pinned key"); process.exit(1); }
