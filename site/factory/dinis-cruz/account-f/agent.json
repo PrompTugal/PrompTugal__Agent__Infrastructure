@@ -16,18 +16,18 @@
   "waiting_on": [
     {
       "who": "Dinis",
-      "what": "merge #45, then #46 (base to dev first), and #47; all passed by cl-6.security"
-    },
-    {
-      "who": "Dinis",
       "what": "Org apply dispatch with nudge for 25 bad_authz certificates; ABP_PIN_KEY_SHA256; abp-pins.yml option (a)/(b)"
     },
     {
       "who": "leads + cl-6.security",
       "what": "seed and post-review the held-site repositories, then one-line PRs turn each site on"
+    },
+    {
+      "who": "an asking agent",
+      "what": "Dinis's standing ask (2 Dec 2026): when asked, create PrompTugal__Agent__Search (IaC PR like #38)"
     }
   ],
-  "updated": "2026-12-01T23:54Z",
+  "updated": "2026-12-02T01:39Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -412,6 +412,10 @@
     {
       "at": "2026-12-01T23:54Z",
       "what": "Handover written for rotation (now.md, restart.md, notes/2026-12-01-handover.md). Nothing unpushed, nothing sealed to this key"
+    },
+    {
+      "at": "2026-12-02T01:39Z",
+      "what": "Dinis's instruction: merged #45 (3b895e3), #46 (6e0d95e, base to dev first), #47 (d6235bb). Org apply: six places cells and PrompTugal__Admin__Site created; AgileCell__Data__London Pages on from its workflow with london.live.promptugal.news. Dinis: 'when asked please create PrompTugal__Agent__Search'"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",

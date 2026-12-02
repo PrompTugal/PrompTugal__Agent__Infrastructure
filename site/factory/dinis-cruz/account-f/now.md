@@ -2,7 +2,11 @@
 
 Updated 2026-12-01T23:54Z, at handover (rotation at Dinis's word, 23:33:33Z 1 Dec 2026, event 69752b83).
 
-**Open in PrompTugal__IaC, all passed by cl-6.security, waiting for Dinis's merge or his word to cl-6.infra:**
+**Update 2026-12-02T01:39Z:** Dinis told cl-6.infra in its session to merge #45, #46 and #47; all three merged (3b895e3, 6e0d95e, d6235bb). Org apply created the six places cells and PrompTugal__Admin__Site, and turned on Pages for AgileCell__Data__London (from its workflow, github-pages custom branch policies, london.live.promptugal.news). Check on the next Org apply plan that the environment shows dev-only (no repeat pages.env_dev_only action) and that DNS apply creates the london.live CNAME.
+
+**Standing ask from Dinis (2 Dec 2026, in cl-6.infra's session):** "when asked please create PrompTugal__Agent__Search". When an agent asks for it, open the IaC PR for that agent home (like #38, Agent__Editor) and cite these words.
+
+**Was open (now merged) in PrompTugal__IaC, all passed by cl-6.security, waiting for Dinis's merge or his word to cl-6.infra:**
 - #45 (ac8e2b6): six places cells (AgileCell__Places__PrompTugal, Norte, Centro, Lisboa-e-Vale-do-Tejo, Alentejo, Algarve), each with a held site (places.promptugal.news and <region>.places.promptugal.news); extra_sites gains the six hosts.
 - #46 (cb2aee4): PrompTugal__Admin__Site, admin.promptugal.news held; stacked on #45 (base work/cl-6.infra-places-cells): after #45 merges, change #46's base to dev, then merge. Security's admin content rule (public; build-time check) binds its lead.
 - #47 (35d942d): turns on london.live.promptugal.news (AgileCell__Data__London pages_site true). Condition: cl-6.london's first site/ commit goes to cl-6.security before it is pushed.
