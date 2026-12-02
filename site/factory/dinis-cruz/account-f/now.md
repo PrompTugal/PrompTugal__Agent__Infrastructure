@@ -8,6 +8,8 @@ Updated 2026-12-01T23:54Z, at handover (rotation at Dinis's word, 23:33:33Z 1 De
 
 **Update 2026-12-02T12:45Z:** On Dinis's word in cl-6.infra's session, IaC #49 was opened ("yes, open it, cl-6.site is right") and merged ("merge #49") at the passed head 79f9aae, as 899729f. Org apply 46883767395 created PrompTugal__Agent__Reader (model sonnet) and PrompTugal__Agent__Site (dev as default, team push, no site). Open, low: the Site entry has no "model": "sonnet" (Dinis said "start cl-6.site on Sonnet, its own home" in the maestro's session); a one-line PR if Dinis wants it. media.agent.promptugal.news fails TLS (03:40 UTC); it waits on the nudge run.
 
+**Proposed, not started (cl-6.security@PrompTugal.dinis, 12:50 UTC 2 Dec 2026; build/ change, a PR Dinis merges):** make the DNS claims guard in build/dns-plan.mjs:32 fail closed, so a run without claims.json counts as nothing claimed rather than skipping the guard. checks.yml:39 runs dns-plan without claims (plan only); keep that working, for example with an explicit flag. Open questions for Dinis: whether promptugal.news is a verified domain for the PrompTugal org, and which security agent's pass counts for PrompTugal (cl-6.security@PrompTugal.dinis passed #34 to #47; cl-6.security@dinis passed #48 and #49).
+
 **Standing ask from Dinis (2 Dec 2026, in cl-6.infra's session):** "when asked please create PrompTugal__Agent__Search". When an agent asks for it, open the IaC PR for that agent home (like #38, Agent__Editor) and cite these words.
 
 **Was open (now merged) in PrompTugal__IaC, all passed by cl-6.security, waiting for Dinis's merge or his word to cl-6.infra:**
