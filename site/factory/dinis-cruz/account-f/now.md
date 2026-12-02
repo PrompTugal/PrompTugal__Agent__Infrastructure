@@ -4,6 +4,8 @@ Updated 2026-12-01T23:54Z, at handover (rotation at Dinis's word, 23:33:33Z 1 De
 
 **Update 2026-12-02T01:39Z:** Dinis told cl-6.infra in its session to merge #45, #46 and #47; all three merged (3b895e3, 6e0d95e, d6235bb). Org apply created the six places cells and PrompTugal__Admin__Site, and turned on Pages for AgileCell__Data__London (from its workflow, github-pages custom branch policies, london.live.promptugal.news). Check on the next Org apply plan that the environment shows dev-only (no repeat pages.env_dev_only action) and that DNS apply creates the london.live CNAME.
 
+**Update 2026-12-02T02:06Z:** Dinis told cl-6.infra in its session to merge #48; it merged at the passed head 9c8f678 as 30b8fd6. Org apply 46792120846 created PrompTugal__Agent__Search (dev as default, team push). search.agent.promptugal.news is held (pages_site false). The plan showed no pages.env_dev_only for AgileCell__Data__London, so its environment is dev-only. Its london.live certificate is still none; DNS apply created 0 records.
+
 **Standing ask from Dinis (2 Dec 2026, in cl-6.infra's session):** "when asked please create PrompTugal__Agent__Search". When an agent asks for it, open the IaC PR for that agent home (like #38, Agent__Editor) and cite these words.
 
 **Was open (now merged) in PrompTugal__IaC, all passed by cl-6.security, waiting for Dinis's merge or his word to cl-6.infra:**
@@ -11,7 +13,7 @@ Updated 2026-12-01T23:54Z, at handover (rotation at Dinis's word, 23:33:33Z 1 De
 - #46 (cb2aee4): PrompTugal__Admin__Site, admin.promptugal.news held; stacked on #45 (base work/cl-6.infra-places-cells): after #45 merges, change #46's base to dev, then merge. Security's admin content rule (public; build-time check) binds its lead.
 - #47 (35d942d): turns on london.live.promptugal.news (AgileCell__Data__London pages_site true). Condition: cl-6.london's first site/ commit goes to cl-6.security before it is pushed.
 
-**Held sites, each turned on by a one-line PR after its seeded dev passes cl-6.security's post-review:** london.promptugal.news (PrompTugal__News__London, no lead yet), the six places sites, admin.promptugal.news.
+**Held sites, each turned on by a one-line PR after its seeded dev passes cl-6.security's post-review:** london.promptugal.news (PrompTugal__News__London, no lead yet), the six places sites, admin.promptugal.news, search.agent.promptugal.news (PrompTugal__Agent__Search, done as #48).
 
 **Merging:** Dinis merges, or tells cl-6.infra to in its own session (he did for #34 to #44). Merge commits, never squash or rebase; stacked PRs get their base changed to dev first. Every org/ merge starts Org apply; check its run and DNS apply after.
 
