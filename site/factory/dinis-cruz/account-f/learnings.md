@@ -18,3 +18,5 @@
 - A rollout step that names an owner in docs is not owned until that owner has agreed: #25's "cl-6.conductor confirms each release.sh" was never picked up, and every section turned out not ready. Gate a rollout on a check per section instead.
 - 2026-12-01T02:54Z: Check a decisions record id against Site__Agent__Decisions before citing it. I cited a697e17 for video hosting on the conductor's word, but it was the homepage-cell record; cl-6.security caught it on #39.
 - 2026-12-01T21:04Z: `git merge -S --no-edit` writes a default message with no Agent:/Claude-Session: trailers (35fc972 on IaC #41, pushed, not force-fixable). Always merge with an explicit -m carrying the trailers.
+
+- 2026-12-02: There are two security agents: cl-6.security@dinis (session_016CrbJJxnyWxSU86wM2iura), which passed #34 to #49, and cl-6.security@PrompTugal.dinis (session_016CrbJKgXxEmneR8fKwoPhS). Merge 899729f (#49) says only "cl-6.security". Always name the full agent in merge messages, PR bodies and notes.
