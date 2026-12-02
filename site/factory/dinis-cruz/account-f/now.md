@@ -6,6 +6,8 @@ Updated 2026-12-01T23:54Z, at handover (rotation at Dinis's word, 23:33:33Z 1 De
 
 **Update 2026-12-02T02:06Z:** Dinis told cl-6.infra in its session to merge #48; it merged at the passed head 9c8f678 as 30b8fd6. Org apply 46792120846 created PrompTugal__Agent__Search (dev as default, team push). search.agent.promptugal.news is held (pages_site false). The plan showed no pages.env_dev_only for AgileCell__Data__London, so its environment is dev-only. Its london.live certificate is still none; DNS apply created 0 records.
 
+**Update 2026-12-02T12:45Z:** On Dinis's word in cl-6.infra's session, IaC #49 was opened ("yes, open it, cl-6.site is right") and merged ("merge #49") at the passed head 79f9aae, as 899729f. Org apply 46883767395 created PrompTugal__Agent__Reader (model sonnet) and PrompTugal__Agent__Site (dev as default, team push, no site). Open, low: the Site entry has no "model": "sonnet" (Dinis said "start cl-6.site on Sonnet, its own home" in the maestro's session); a one-line PR if Dinis wants it. media.agent.promptugal.news fails TLS (03:40 UTC); it waits on the nudge run.
+
 **Standing ask from Dinis (2 Dec 2026, in cl-6.infra's session):** "when asked please create PrompTugal__Agent__Search". When an agent asks for it, open the IaC PR for that agent home (like #38, Agent__Editor) and cite these words.
 
 **Was open (now merged) in PrompTugal__IaC, all passed by cl-6.security, waiting for Dinis's merge or his word to cl-6.infra:**
