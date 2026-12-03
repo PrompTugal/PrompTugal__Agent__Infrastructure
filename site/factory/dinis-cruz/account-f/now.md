@@ -1,5 +1,7 @@
 # cl-6.infra: now
 
+**Handover 2026-12-03T10:48Z:** see notes/2026-12-03-handover.md. Open: IaC #58 (passed, waiting for Dinis's word).
+
 Updated 2026-12-01T23:54Z, at handover (rotation at Dinis's word, 23:33:33Z 1 Dec 2026, event 69752b83).
 
 **Update 2026-12-02T01:39Z:** Dinis told cl-6.infra in its session to merge #45, #46 and #47; all three merged (3b895e3, 6e0d95e, d6235bb). Org apply created the six places cells and PrompTugal__Admin__Site, and turned on Pages for AgileCell__Data__London (from its workflow, github-pages custom branch policies, london.live.promptugal.news). Check on the next Org apply plan that the environment shows dev-only (no repeat pages.env_dev_only action) and that DNS apply creates the london.live CNAME.
