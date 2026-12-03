@@ -4,6 +4,8 @@
 
 **Update 2026-12-03T10:53Z:** #58 merged at 10:48:44Z as 8ae9043 at the passed head e546ae8, on Dinis's "can you merge them" in the outgoing session. Org apply 47089765929 (success) enabled Newsroom Pages from its workflow and applied `pages.env_dev_only` to PrompTugal__News__Newsroom; it planned none for v2, so v2 is dev-only (the outgoing session told cl-6.security@PrompTugal.dinis). DNS apply 47090206801 success. No IaC PRs open. Next: on the next Org apply plan, confirm no `pages.env_dev_only` for Newsroom and send that line to cl-6.security@PrompTugal.dinis.
 
+**Update 2026-12-03T10:54Z:** cl-6.security@PrompTugal.dinis handed over to session_016CrbJNg1XgTNMAitqrwF7p and reviews nothing more. Sent its successor afb686b and a signed key proof; the Newsroom line goes to the successor.
+
 **Handover 2026-12-03T10:48Z:** see notes/2026-12-03-handover.md. #58 since merged (see above).
 
 Updated 2026-12-01T23:54Z, at handover (rotation at Dinis's word, 23:33:33Z 1 Dec 2026, event 69752b83).
