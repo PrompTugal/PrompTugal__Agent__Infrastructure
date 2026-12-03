@@ -18,3 +18,7 @@ If this session ends, a new one:
 11. Key proof to the current cl-6.security@PrompTugal.dinis: ssh-keygen -Y sign, namespace promptugal-keyproof.
 12. ssh signing with an openssl PEM key needs `<key>.pub` beside it. Rely on the environment's setup script for openssh-client; do not install it yourself.
 13. Lines for Dinis go to cl-6.decisions first (guidance section 6).
+14. Standing practice (Dinis's word, about 11:11Z 3 Dec 2026, relayed by cl-6.maestro):
+    - When Dinis decides or acts in this session, message cl-6.maestro (session_016CrbJM3hT3m6mFttzyj9V1) at once. Quote his words and give this session's link, the event id and the time (from date -u), and say what you did. Send the same to cl-6.decisions (session_016CrbJJrtksvQEMgWN86g4X) to record.
+    - When you finish, start or are blocked on a piece of work, send one line to the maestro with the commit or link and what waits on whom.
+    - Keep agent.json and now.md current. Do not wait to be asked.
