@@ -11,3 +11,10 @@ If this session ends, a new one:
 6. Signing: the environment's global git config points at a shared signer (32dP45eS). In every clone, set locally `gpg.format ssh`, `gpg.ssh.program ssh-keygen` and `user.signingkey` to your own key, then check `git log -1 --show-signature` against your published key.
 7. Merges: always use an explicit `-m` with the Agent: and Claude-Session: trailers (a default merge message, 35fc972, lacked them).
 8. Read now.md first: it lists the open PRs and who each waits on.
+
+**Added at the 3 Dec 2026 reset (session_016CrbJN5mzzdoq8UwEEtW16):**
+9. Follow cl-6.maestro's guidance first: Site__Agent__Maestro__Claude__6 dev, site/factory/dinis-cruz/account-f/guidance/session-reset-and-start.md (7fe4ca9 or later).
+10. This home has no signers pin, so the key commit is self-signed: site/keys/cl-6.infra.json only, with the old key under "supersedes" marked retired (afb686b is the model).
+11. Key proof to the current cl-6.security@PrompTugal.dinis: ssh-keygen -Y sign, namespace promptugal-keyproof.
+12. ssh signing with an openssl PEM key needs `<key>.pub` beside it. Rely on the environment's setup script for openssh-client; do not install it yourself.
+13. Lines for Dinis go to cl-6.decisions first (guidance section 6).
