@@ -8,6 +8,24 @@ Updated 2026-12-01T23:54Z, at handover (rotation at Dinis's word, 23:33:33Z 1 De
 
 **Update 2026-12-02T12:45Z:** On Dinis's word in cl-6.infra's session, IaC #49 was opened ("yes, open it, cl-6.site is right") and merged ("merge #49") at the passed head 79f9aae, as 899729f. Org apply 46883767395 created PrompTugal__Agent__Reader (model sonnet) and PrompTugal__Agent__Site (dev as default, team push, no site). Open, low: the Site entry has no "model": "sonnet" (Dinis said "start cl-6.site on Sonnet, its own home" in the maestro's session); a one-line PR if Dinis wants it. media.agent.promptugal.news fails TLS (03:40 UTC); it waits on the nudge run.
 
+**Update 2026-12-03T01:28Z:** On Dinis's word in cl-6.infra's session, these PRs are merged:
+- #50 (73b8f08): Dinis renamed PrompTugal__News__Website to PrompTugal__News__Website__WebSumit-Edition (one m, his spelling); a new PrompTugal__News__Website (v2) was created.
+- #51 (9a5ce74): PrompTugal__News__Newsroom and AgileCell__Data__PrompTugal-Collection created.
+- #52 (d69dcb3): AgileCell__Sites__PrompTugal-Sources created.
+All three were passed by cl-6.security@PrompTugal.dinis. None has a site.
+
+**Standing seed order (Dinis, 3 Dec ~01:27 UTC: "use your order" ... "make sure that the whole thing doesn't grind to a halt. that needs me as a dependency because that wouldn't work"):** for the four new repositories:
+1. The lead commits its own key, first and alone.
+2. cl-6.infra (or the lead, if cl-6.infra isn't reachable) adds the seed: da975be CI files byte for byte, a signers-pin.json naming that lead, and board/keys.json byte for byte from WebSumit-Edition dev at a named commit.
+3. cl-6.security@PrompTugal.dinis reviews each seed commit.
+Dinis is not a step. Leads: cl-6.website, cl-6.newsroom, cl-6.collection, plus a sources lead.
+
+**Security conditions:**
+- For v2: the website team repoints origin to WebSumit-Edition (cl-6.dev is holding pushes until Dinis approves in its session), and cl-6.abp updates its grants.
+- Newsroom is public, so it holds nothing private.
+- Collection follows the robots and read-list rules.
+- Sources page: no raw bodies; raw materials stay in the vault.
+
 **Proposed, not started (cl-6.security@PrompTugal.dinis, 12:50 UTC 2 Dec 2026; build/ change, a PR Dinis merges):** make the DNS claims guard in build/dns-plan.mjs:32 fail closed, so a run without claims.json counts as nothing claimed rather than skipping the guard. checks.yml:39 runs dns-plan without claims (plan only); keep that working, for example with an explicit flag. Open questions for Dinis: whether promptugal.news is a verified domain for the PrompTugal org, and which security agent's pass counts for PrompTugal (cl-6.security@PrompTugal.dinis passed #34 to #47; cl-6.security@dinis passed #48 and #49).
 
 **Standing ask from Dinis (2 Dec 2026, in cl-6.infra's session):** "when asked please create PrompTugal__Agent__Search". When an agent asks for it, open the IaC PR for that agent home (like #38, Agent__Editor) and cite these words.
