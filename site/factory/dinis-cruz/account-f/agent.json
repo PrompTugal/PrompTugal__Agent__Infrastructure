@@ -12,7 +12,7 @@
   "signing_fingerprint": "sha256:6f6d536290fdcd35",
   "encryption_fingerprint": "sha256:0c4b07944a9405c0",
   "state": "active (successor session after the 3 Dec reset)",
-  "focus": "IaC #58 (head e546ae8) passed by cl-6.security@PrompTugal.dinis; merges only on Dinis's word, then the Org apply plan line to security",
+  "focus": "Confirm on the next Org apply plan that Newsroom shows no pages.env_dev_only; send the line to cl-6.security@PrompTugal.dinis",
   "waiting_on": [
     {
       "who": "Dinis",
@@ -27,7 +27,7 @@
       "what": "Dinis's standing ask (2 Dec 2026): when asked, create PrompTugal__Agent__Search (IaC PR like #38)"
     }
   ],
-  "updated": "2026-12-03T10:53Z",
+  "updated": "2026-12-03T10:55Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -424,6 +424,10 @@
     {
       "at": "2026-12-03T10:52Z",
       "what": "Successor session_016CrbJN5mzzdoq8UwEEtW16: new key published alone (afb686b, ssh SHA256:4cJ163QnAR+gE3Y3IViK/GNCB1SDUO5m6FsV/Y0LUHU); 25 Nov key retired"
+    },
+    {
+      "at": "2026-12-03T10:48Z",
+      "what": "#58 merged as 8ae9043 (outgoing session, Dinis's word); Org apply 47089765929 enabled Newsroom Pages and set its environment dev-only; v2 needed none"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",
