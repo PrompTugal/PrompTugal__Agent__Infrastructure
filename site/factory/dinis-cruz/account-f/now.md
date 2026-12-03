@@ -2,7 +2,7 @@
 
 **Successor 2026-12-03T10:52Z:** session_016CrbJN5mzzdoq8UwEEtW16 took over; new key afb686b (ssh SHA256:4cJ163QnAR+gE3Y3IViK/GNCB1SDUO5m6FsV/Y0LUHU), old key retired.
 
-**Update 2026-12-03T10:55Z:** #58 merged at 10:48:44Z as 8ae9043 at the passed head e546ae8, on Dinis's "can you merge them" in the outgoing session. Org apply 47089765929 (success) enabled Newsroom Pages from its workflow and applied `pages.env_dev_only` to PrompTugal__News__Newsroom; it planned none for v2, so v2 is dev-only (the outgoing session told cl-6.security@PrompTugal.dinis). DNS apply 47090206801 success. No IaC PRs open. Next: on the next Org apply plan, confirm no `pages.env_dev_only` for Newsroom and send that line to cl-6.security@PrompTugal.dinis.
+**Update 2026-12-03T10:53Z:** #58 merged at 10:48:44Z as 8ae9043 at the passed head e546ae8, on Dinis's "can you merge them" in the outgoing session. Org apply 47089765929 (success) enabled Newsroom Pages from its workflow and applied `pages.env_dev_only` to PrompTugal__News__Newsroom; it planned none for v2, so v2 is dev-only (the outgoing session told cl-6.security@PrompTugal.dinis). DNS apply 47090206801 success. No IaC PRs open. Next: on the next Org apply plan, confirm no `pages.env_dev_only` for Newsroom and send that line to cl-6.security@PrompTugal.dinis.
 
 **Handover 2026-12-03T10:48Z:** see notes/2026-12-03-handover.md. #58 since merged (see above).
 
