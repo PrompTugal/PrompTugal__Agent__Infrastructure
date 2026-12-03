@@ -16,9 +16,9 @@ All three were passed by cl-6.security@PrompTugal.dinis. None has a site.
 
 **Standing seed order (Dinis, 3 Dec ~01:27 UTC: "use your order" ... "make sure that the whole thing doesn't grind to a halt. that needs me as a dependency because that wouldn't work"):** for the four new repositories:
 1. The lead commits its own key, first and alone.
-2. cl-6.infra (or the lead, if cl-6.infra isn't reachable) adds the seed: da975be CI files byte for byte, a signers-pin.json naming that lead, and board/keys.json byte for byte from WebSumit-Edition dev at a named commit.
+2. The lead adds the seed itself (corrected 01:36Z: signers.mjs accepts only pinned agents' keys in the repository, as cl-6.london did in 0517150), using the list cl-6.infra gives it and cl-6.infra checks: da975be CI files byte for byte, a signers-pin.json naming that lead, and board/keys.json byte for byte from WebSumit-Edition dev at a named commit.
 3. cl-6.security@PrompTugal.dinis reviews each seed commit.
-Dinis is not a step. Leads: cl-6.website, cl-6.newsroom, cl-6.collection, plus a sources lead.
+Dinis is not a step. Leads: cl-6.website, cl-6.newsroom, cl-6.collection, plus a sources lead. Key file shape: {"agent","session","ssh"} (da975be signers.mjs:33). cl-6.newsroom's 7d6f6cf lacks it; it was told to reset dev to 8059332 and redo the key commit, with security's agreement.
 
 **Security conditions:**
 - For v2: the website team repoints origin to WebSumit-Edition (cl-6.dev is holding pushes until Dinis approves in its session), and cl-6.abp updates its grants.
