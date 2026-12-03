@@ -24,3 +24,4 @@
 - 2026-12-03: I stamped messages with guessed times, about 2 min ahead (cl-6.security@PrompTugal.dinis noticed). Run date -u in the same call as each message and stamp from it.
 - 2026-12-03: Key files for the seed gate must be {"agent","session","ssh"} at top level. Run the seed's signers.mjs against a lead's first commit before the seed, since a wrong shape can only be fixed by resetting dev.
 - 2026-12-03: A fresh container may lack ssh-keygen (install openssh-client). For ssh signing with an openssl PEM key, ssh-keygen needs `<key>.pub` beside the private key, else "Couldn't load public key".
+- 2026-12-03: Did it again (hand-typed 12:23Z and 12:24Z at 12:22Z, in four messages). Run date -u inside the same call as send_message is not possible, so run it immediately before and copy it, or leave the stamp out. Also: check get_session before messaging a maestro; the tenth was archived at 12:06Z and my 12:2x message to it failed.
