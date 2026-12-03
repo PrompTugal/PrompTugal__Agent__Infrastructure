@@ -20,6 +20,14 @@ All three were passed by cl-6.security@PrompTugal.dinis. None has a site.
 3. cl-6.security@PrompTugal.dinis reviews each seed commit.
 Dinis is not a step. Leads: cl-6.website, cl-6.newsroom, cl-6.collection, plus a sources lead. Key file shape: {"agent","session","ssh"} (da975be signers.mjs:33). cl-6.newsroom's 7d6f6cf lacks it; it was told to reset dev to 8059332 and redo the key commit, with security's agreement.
 
+**Update 2026-12-03T02:38Z:**
+- Merged: #54 (203186b), creating AgileCell__Sites__PrompTugal-Knowledge (lead cl-6.knowledge; key 47cd262; its seed waits on cl-6.abp's P57). #55 (Dinis merged it himself). #56 (78fbf69).
+- #53 was closed unmerged.
+- Dinis renamed PrompTugal__News__Library to PrompTugal__News__Library__WebSumit-Edition. #55's Org apply then created a new empty PrompTugal__News__Library (22525f6). #56 records both, and moves key-bootstrap (policy, workflow, tests) to WebSumit-Edition.
+- library.promptugal.news moves to the new Library once its site is up (Dinis ~02:19Z). Dinis removes the domain from WebSumit-Edition in GitHub, then a one-line PR sets it on the new repository.
+- cl-6.library's three-file bootstrap head 7cfd949 goes on WebSumit-Edition after cl-6.security's signed approval.
+- Lesson: a merge touching org/ or policy/ runs Org apply, which recreates any entry whose repository has been renamed away. Record the rename in IaC first.
+
 **Seeds, 3 Dec 01:43Z.** Passed by cl-6.security@PrompTugal.dinis:
 - Collection: f256c08 key, 1d3056b seed.
 - Newsroom: cc71f09 key, 7a72d64 seed.
