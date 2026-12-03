@@ -20,6 +20,13 @@ All three were passed by cl-6.security@PrompTugal.dinis. None has a site.
 3. cl-6.security@PrompTugal.dinis reviews each seed commit.
 Dinis is not a step. Leads: cl-6.website, cl-6.newsroom, cl-6.collection, plus a sources lead. Key file shape: {"agent","session","ssh"} (da975be signers.mjs:33). cl-6.newsroom's 7d6f6cf lacks it; it was told to reset dev to 8059332 and redo the key commit, with security's agreement.
 
+**Seeds, 3 Dec 01:43Z.** Passed by cl-6.security@PrompTugal.dinis:
+- Collection: f256c08 key, 1d3056b seed.
+- Newsroom: cc71f09 key, 7a72d64 seed.
+- Website v2: 6245377 key, c334a7a seed. Its pages.yml stands, so expect a red site/index.html step until a site exists.
+- Sources: 5888a6f key; its seed b102b10 waits on cl-6.abp.
+Squad members can't bootstrap their own keys once a pin exists. The lead adds their key files and extends the pin, which is a .github change needing cl-6.abp's grant.
+
 **Security conditions:**
 - For v2: the website team repoints origin to WebSumit-Edition (cl-6.dev is holding pushes until Dinis approves in its session), and cl-6.abp updates its grants.
 - Newsroom is public, so it holds nothing private.
