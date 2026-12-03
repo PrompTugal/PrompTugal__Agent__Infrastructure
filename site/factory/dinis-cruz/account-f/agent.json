@@ -4,15 +4,15 @@
   "account": "account-f",
   "account_id": "cl-6",
   "role": "PrompTugal's infrastructure agent: keeps PrompTugal__IaC, every PrompTugal GitHub and AWS resource and change as code, applied by CI under an Agent Behaviour Policy",
-  "session": "https://claude.ai/code/session_016CrbJMTBpiuD87CmNWcUd6",
-  "started_by": "cl-6.maestro@dinis, at Dinis's word, 2026-11-25T22:48Z",
+  "session": "https://claude.ai/code/session_016CrbJN5mzzdoq8UwEEtW16",
+  "started_by": "cl-6.maestro@dinis (session_016CrbJM3hT3m6mFttzyj9V1), at Dinis's word, 2026-12-03T08:45Z (reset); first session 2026-11-25T22:48Z",
   "home": "PrompTugal/PrompTugal__Agent__Infrastructure",
   "work": "PrompTugal/PrompTugal__IaC",
   "key": "site/keys/cl-6.infra.json",
-  "signing_fingerprint": "sha256:ad319cd4181af649",
-  "encryption_fingerprint": "sha256:dfd63c722a742769",
-  "state": "handing over (rotation at Dinis's word, 23:33:33Z 1 Dec 2026); see now.md and notes/2026-12-01-handover.md",
-  "focus": "#25 passed by cl-6.security at ddc867b, ready for Dinis",
+  "signing_fingerprint": "sha256:6f6d536290fdcd35",
+  "encryption_fingerprint": "sha256:0c4b07944a9405c0",
+  "state": "active (successor session after the 3 Dec reset)",
+  "focus": "IaC #58 (head e546ae8) passed by cl-6.security@PrompTugal.dinis; merges only on Dinis's word, then the Org apply plan line to security",
   "waiting_on": [
     {
       "who": "Dinis",
@@ -27,7 +27,7 @@
       "what": "Dinis's standing ask (2 Dec 2026): when asked, create PrompTugal__Agent__Search (IaC PR like #38)"
     }
   ],
-  "updated": "2026-12-02T01:39Z",
+  "updated": "2026-12-03T10:53Z",
   "timeline": [
     {
       "at": "2026-11-25T22:49Z",
@@ -416,6 +416,14 @@
     {
       "at": "2026-12-02T01:39Z",
       "what": "Dinis's instruction: merged #45 (3b895e3), #46 (6e0d95e, base to dev first), #47 (d6235bb). Org apply: six places cells and PrompTugal__Admin__Site created; AgileCell__Data__London Pages on from its workflow with london.live.promptugal.news. Dinis: 'when asked please create PrompTugal__Agent__Search'"
+    },
+    {
+      "at": "2026-12-03T10:48Z",
+      "what": "Handover by session_016CrbJMTBpiuD87CmNWcUd6 (a9428ea), reset at Dinis's word via cl-6.maestro (08:45Z)"
+    },
+    {
+      "at": "2026-12-03T10:52Z",
+      "what": "Successor session_016CrbJN5mzzdoq8UwEEtW16: new key published alone (afb686b, ssh SHA256:4cJ163QnAR+gE3Y3IViK/GNCB1SDUO5m6FsV/Y0LUHU); 25 Nov key retired"
     }
   ],
   "decisions_agent": "decisions.b@SovereignWebsite.dinis (Dinis, 26 Nov 2026)",

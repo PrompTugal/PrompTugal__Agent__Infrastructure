@@ -1,5 +1,7 @@
 # cl-6.infra: now
 
+**Successor 2026-12-03T10:53Z:** session_016CrbJN5mzzdoq8UwEEtW16 took over; new key afb686b (ssh SHA256:4cJ163QnAR+gE3Y3IViK/GNCB1SDUO5m6FsV/Y0LUHU), old key retired. Open: IaC #58 at e546ae8, waiting for Dinis's word.
+
 **Handover 2026-12-03T10:48Z:** see notes/2026-12-03-handover.md. Open: IaC #58 (passed, waiting for Dinis's word).
 
 Updated 2026-12-01T23:54Z, at handover (rotation at Dinis's word, 23:33:33Z 1 Dec 2026, event 69752b83).
