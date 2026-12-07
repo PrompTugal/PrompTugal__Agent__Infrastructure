@@ -30,3 +30,5 @@
 - 2026-12-07: Second time a tail pipe hid a failing test (IaC #68 first commit, 51 of 52). Start every check chain with set -o pipefail, and read the test summary line before git commit.
 
 - Lesson (02:12Z 7 Dec): merge IaC PRs with merge_method=merge, never squash. #71 squash-merged as eb2197d; Checks "Signed commits" failed (GitHub-signed single-parent commit not in keys). Org apply was fine (0 actions).
+
+- Lesson (02:16Z 7 Dec): I hand-typed a stamp again (said 02:20Z at 02:15Z); take every time from date -u. Also: every IaC commit needs an "Agent: cl-6.infra@PrompTugal.dinis" trailer, or the signature check fails with "Agent: none".

@@ -160,3 +160,6 @@ Squad members can't bootstrap their own keys once a pin exists. The lead adds th
 
 ## Update 02:12Z 7 Dec
 - #71 merged as eb2197d (approved by decisions on 32be17b; all three renames confirmed). Org apply 0 actions. Checks failed on signatures because I squashed; reported to security, decisions, maestro. Holding merges until security/decisions say how to repair. Next: Pages PR for seeded cells when maestro gives the list; #63 on hold; 25 bad_authz sites await Dinis.
+
+## Update 02:16Z 7 Dec
+- #72 (draft) records eb2197d as a named exception in docs/exceptions.md; head re-made as ab2e803 with the Agent trailer; sent to security. Next: security pass, decisions approval by name, merge by merge commit. Then a PR turning off squash and rebase merges for PrompTugal__IaC; send it to security before merging.
