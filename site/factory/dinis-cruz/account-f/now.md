@@ -163,3 +163,6 @@ Squad members can't bootstrap their own keys once a pin exists. The lead adds th
 
 ## Update 02:16Z 7 Dec
 - #72 (draft) records eb2197d as a named exception in docs/exceptions.md; head re-made as ab2e803 with the Agent trailer; sent to security. Next: security pass, decisions approval by name, merge by merge commit. Then a PR turning off squash and rebase merges for PrompTugal__IaC; send it to security before merging.
+
+## Update 02:21Z 7 Dec
+- #72 merged (d287bd4, named exception for eb2197d) and #73 merged (2cfcbbe): PrompTugal__IaC now allows merge commits only (squash and rebase off). Org apply 1 action (repo.update_settings), Checks green on both. Reported to security (post-check, close S-2026-12-07-c) and decisions. Open: #63 on hold; cell Pages PR when maestro sends the list; 25 bad_authz sites await Dinis; branch work/cl-6.infra-pushtest awaits a person.
