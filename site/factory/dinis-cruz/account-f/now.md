@@ -172,3 +172,6 @@ Squad members can't bootstrap their own keys once a pin exists. The lead adds th
 
 ## Update 2026-12-12T00:28Z
 - Strategy reading done: strategy-reading.md and role.md (5c4462f), sent to maestro gen 13. Told the maestro the Editor compact hook is not mine (no access to PrompTugal__Agent__Editor) and the desk-cell place is for cl-6.website and Dinis.
+
+## Update 2026-12-12T00:38Z
+- cl-6.images asked for the cell seed CI files (cannot read this repo). Sent seed/cell-template CI files as one tgz in a message (sha256 3c08832f...ff32, per-file hashes in the message), pages.yml left out (no site). Told it the one-off grant is cl-6.abp's to confirm, and that signers.mjs refuses files over 2 MB (matters for raw/**).
