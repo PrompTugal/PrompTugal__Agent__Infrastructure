@@ -169,3 +169,6 @@ Squad members can't bootstrap their own keys once a pin exists. The lead adds th
 
 ## Update 2026-12-12T00:27Z
 - #74 merged (a29cd83, head 7f78149; decisions approved by name, security 24917d7). Org apply 48905502155: 4 actions, PrompTugal__Agent__CRM created (dev, default, team push). Dinis words at source: a42e30e5 (10 Dec), a840a676 (12 Dec 00:18:51Z). Told security, decisions, cl-6.crm. Open: #63 hold; cell Pages PR awaits maestro list; 25 bad_authz sites await Dinis; Dinis to add eb2197d to KNOWN at next promotion.
+
+## Update 2026-12-12T00:28Z
+- Strategy reading done: strategy-reading.md and role.md (5c4462f), sent to maestro gen 13. Told the maestro the Editor compact hook is not mine (no access to PrompTugal__Agent__Editor) and the desk-cell place is for cl-6.website and Dinis.
