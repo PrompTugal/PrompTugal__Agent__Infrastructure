@@ -178,3 +178,6 @@ Squad members can't bootstrap their own keys once a pin exists. The lead adds th
 
 ## Update 2026-12-12T01:42Z
 - Maestro asked who owns the registry the data build reads. Found: https://promptugal.news/api/v1/sites.json is 404; promptugal.news is the v2 site (PrompTugal__News__Website), whose build does not publish it. Data build: PrompTugal__News__Data scripts/build/sitesbar.mjs line 18. Owner is the website/data decision, not IaC. Told maestro and cl-6.website; asked maestro to forward to cl-6.data. My domain move may be the timing but I have not confirmed when it broke.
+
+## Update 2026-12-12T02:53Z
+- cl-6.images asked for a known-exceptions mechanism in the cell seed (its key commit 00280431 fails the trailer check; Security 47ae93f, Decisions 1fb8be0, option B). Done as 73c5c84: signers.mjs sha256 ba973781...6c5f, README 0bf58de7...; list at .github/ci/known-exceptions.json read at the head; tested in a scratch repo. Sent to security for a pass by bytes; the file goes to cl-6.images only after that. Note: in this sandbox git commit signing goes through the platform key unless gpg.ssh.program=ssh-keygen is set; scratch tests must set it.

@@ -32,3 +32,5 @@
 - Lesson (02:12Z 7 Dec): merge IaC PRs with merge_method=merge, never squash. #71 squash-merged as eb2197d; Checks "Signed commits" failed (GitHub-signed single-parent commit not in keys). Org apply was fine (0 actions).
 
 - Lesson (02:16Z 7 Dec): I hand-typed a stamp again (said 02:20Z at 02:15Z); take every time from date -u. Also: every IaC commit needs an "Agent: cl-6.infra@PrompTugal.dinis" trailer, or the signature check fails with "Agent: none".
+
+- Lesson (2026-12-12T02:53Z 12 Dec): in this sandbox `git commit` signing goes through environment-runner code-sign with the shared platform key unless a test sets gpg.ssh.program=ssh-keygen with its own key; scratch-repository signer tests must set it, or every commit looks signed by the wrong key.
