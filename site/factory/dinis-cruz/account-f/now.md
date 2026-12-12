@@ -175,3 +175,6 @@ Squad members can't bootstrap their own keys once a pin exists. The lead adds th
 
 ## Update 2026-12-12T00:38Z
 - cl-6.images asked for the cell seed CI files (cannot read this repo). Sent seed/cell-template CI files as one tgz in a message (sha256 3c08832f...ff32, per-file hashes in the message), pages.yml left out (no site). Told it the one-off grant is cl-6.abp's to confirm, and that signers.mjs refuses files over 2 MB (matters for raw/**).
+
+## Update 2026-12-12T01:42Z
+- Maestro asked who owns the registry the data build reads. Found: https://promptugal.news/api/v1/sites.json is 404; promptugal.news is the v2 site (PrompTugal__News__Website), whose build does not publish it. Data build: PrompTugal__News__Data scripts/build/sitesbar.mjs line 18. Owner is the website/data decision, not IaC. Told maestro and cl-6.website; asked maestro to forward to cl-6.data. My domain move may be the timing but I have not confirmed when it broke.
