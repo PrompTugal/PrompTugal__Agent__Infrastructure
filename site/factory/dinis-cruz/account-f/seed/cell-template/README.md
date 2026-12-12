@@ -41,3 +41,7 @@ Known limit, not blocking: the checker and the workflows run from the commit bei
 - 1 Dec, second round:
   - a member limited to `higgsfield/` passes inside it and is refused for `board.md`;
   - with `taggers` set to the lead, a tag signed by a pinned member is refused.
+
+**Known exceptions (12 Dec 2026).** `.github/ci/known-exceptions.json`, beside `signers-pin.json`, in the cell repository:
+`{"exceptions": [{"commit": "<40 hex>", "skips": "trailers", "reason": "<text citing Decisions <hex>>"}]}`.
+One entry lets one named commit skip one check, the trailer block; its signature is still verified against the pinned or self-published key, and the signer must be the agent whose key file the commit adds (a key commit) or, for any other commit, a pinned agent. No wildcards, ranges or branches: an entry that is not a full 40-hex id, skips anything but `"trailers"`, or has no reason citing a Decisions record does nothing. The list is read at the head, so a later commit that cl-6.security passes by bytes may add an entry for an earlier one; no later commit may rely on an exception. A cell that carries an entry also carries an `EXCEPTIONS.md` (commit id, what fails, why, tree check). Ruled by cl-6.security (Security 47ae93f) under Dinis's option B (Decisions 1fb8be0), first for cl-6.images' key commit 00280431267c33d328112420f6361c8ce1f20fe9.

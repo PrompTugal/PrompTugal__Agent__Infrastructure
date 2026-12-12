@@ -14,13 +14,20 @@
 //   - the root commit, when it is the repository's creation commit (one parent-less commit changing README.md alone);
 //   - before any pin exists, a commit that adds exactly one file, site/keys/<name>.json, for the agent in its own Agent:
 //     trailer, signed by that key (an agent publishing its own key). cl-6.security checks these first commits by hand.
+// Known exceptions (cl-6.security's ruling, Security 47ae93f, under Dinis's option B, Decisions 1fb8be0; 12 Dec 2026):
+//   .github/ci/known-exceptions.json at the head, {"exceptions": [{"commit": "<40 hex>", "skips": "trailers", "reason": "<text citing Decisions <hex>>"}]}.
+//   An entry lets ONE named commit skip ONE check, the trailer block (exactly one Agent: and one Claude-Session:). The signature is
+//   still verified against the pinned or self-published key, and the signer must be the agent the commit is for: its Agent: trailer
+//   if it has one, else the agent whose key file it adds (a key commit), else any pinned signer for a commit with no area. No
+//   wildcards, ranges or branches: an entry that is not a full 40-hex commit id, or skips anything but "trailers", or has no reason citing
+//   Decisions, does nothing. The list changes only by a commit cl-6.security passes by bytes, and a later commit may never rely on it.
 // Also refused: a file over 2 MB anywhere in the head's tree. Exit 1 on any refusal. Needs git and ssh-keygen.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { writeFileSync, appendFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-export const KEYS = 'site/keys', PIN = '.github/ci/signers-pin.json', MAX_BYTES = 2 * 1024 * 1024;
+export const KEYS = 'site/keys', PIN = '.github/ci/signers-pin.json', EXC = '.github/ci/known-exceptions.json', MAX_BYTES = 2 * 1024 * 1024;
 const AGENT = /^[a-z0-9]+(?:[.-][a-z0-9]+)*@PrompTugal\.dinis$/;
 const SSH = /^(ssh-ed25519|ecdsa-sha2-nistp256) [A-Za-z0-9+/=]+$/;
 
@@ -35,6 +42,8 @@ export function check(cwd, head) {
   const pinAt = (rev) => { const t = tryGit('show', `${rev}:${PIN}`); if (t === null) return null; try { const d = JSON.parse(t); return new Set((d.agents || []).filter((a) => AGENT.test(a))); } catch { return new Set(); } };
   // Optional areas: {"areas": {"<agent>": ["<dir>/", ...]}}: an agent listed there may change only paths under its own dirs.
   const areasAt = (rev) => { try { const a = JSON.parse(tryGit('show', `${rev}:${PIN}`) || '{}').areas; return a && typeof a === 'object' ? a : {}; } catch { return {}; } };
+  // Known exceptions, read at the head: each entry is one full commit id, skips "trailers" only, and a reason citing Decisions.
+  const exceptions = (() => { const t = tryGit('show', `${head}:${EXC}`); if (t === null) return new Map(); try { const l = JSON.parse(t).exceptions; return new Map((Array.isArray(l) ? l : []).filter((e) => e && typeof e === 'object' && /^[0-9a-f]{40}$/.test(e.commit) && e.skips === 'trailers' && typeof e.reason === 'string' && /Decisions [0-9a-f]{7,}/.test(e.reason)).map((e) => [e.commit, e.reason])); } catch { return new Map(); } })();
   let n = 0;
   const verify = (c, keys) => {
     const f = join(dir, `a${n++}`); writeFileSync(f, keys.map((k) => `${k.agent} namespaces="git" ${k.ssh}`).join('\n') + '\n');
@@ -49,24 +58,28 @@ export function check(cwd, head) {
       if (!parents.length) { if (changed.length === 1 && changed[0] === 'A\tREADME.md') { ok.push(`${short} the repository's creation commit`); continue; } refused.push(`${short}: a root commit that is not the repository's creation commit`); continue; }
       const agents = lines(git('log', '-1', '--format=%(trailers:key=Agent,valueonly)', c));
       const sessions = lines(git('log', '-1', '--format=%(trailers:key=Claude-Session,valueonly)', c));
-      if (agents.length !== 1 || sessions.length !== 1) { refused.push(`${short}: needs exactly one Agent: and one Claude-Session: trailer`); continue; }
-      const agent = agents[0], parent = parents[0], pin = pinAt(parent);
+      const badTrailers = agents.length !== 1 || sessions.length !== 1, known = badTrailers ? exceptions.get(c) : undefined;
+      if (badTrailers && known === undefined) { refused.push(`${short}: needs exactly one Agent: and one Claude-Session: trailer`); continue; }
+      const parent = parents[0], pin = pinAt(parent);
+      // a known exception has no trailer to name its agent: the agent whose key file the commit adds, else any signer below
+      const added = badTrailers && changed.length === 1 ? (changed[0].match(new RegExp(`^A\\t${KEYS}/([a-z0-9.-]+)\\.json$`)) || [])[1] : undefined;
+      const agent = badTrailers ? (added ? `${added}@PrompTugal.dinis` : null) : agents[0];
       let keys = keysAt(parent).filter((k) => !pin || pin.has(k.agent)), boot = false;
-      if (!pin && changed.length === 1 && changed[0] === `A\t${KEYS}/${agent.split('@')[0]}.json`) {
+      if (agent && !pin && changed.length === 1 && changed[0] === `A\t${KEYS}/${agent.split('@')[0]}.json`) {
         const own = keysAt(c).filter((k) => k.agent === agent); if (own.length) { keys = own; boot = true; }
       }
       const signer = verify(c, keys), key = keys.find((k) => k.agent === signer);
       if (!signer) { refused.push(`${short}: not signed by a key in ${KEYS}/ at its parent${pin ? ` of an agent in ${PIN}` : ''}`); continue; }
-      if (signer !== agent) { refused.push(`${short}: signed by ${signer}, Agent: ${agent}`); continue; }
-      if (key.session !== sessions[0]) { refused.push(`${short}: Claude-Session: is not the session published with ${agent}'s key`); continue; }
-      const areas = areasAt(parent), area = Object.prototype.hasOwnProperty.call(areas, agent) ? areas[agent] : undefined;
-      if (area !== undefined && !Array.isArray(area)) { refused.push(`${short}: ${agent}'s area in ${PIN} is not a list (refused, never unrestricted)`); continue; }
+      if (agent && signer !== agent) { refused.push(`${short}: signed by ${signer}, Agent: ${agent}`); continue; }
+      if (!badTrailers && key.session !== sessions[0]) { refused.push(`${short}: Claude-Session: is not the session published with ${agent}'s key`); continue; }
+      const who = agent || signer, areas = areasAt(parent), area = Object.prototype.hasOwnProperty.call(areas, who) ? areas[who] : undefined;
+      if (area !== undefined && !Array.isArray(area)) { refused.push(`${short}: ${who}'s area in ${PIN} is not a list (refused, never unrestricted)`); continue; }
       if (Array.isArray(area)) {
         const dirs = area.filter((d) => typeof d === 'string' && /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*\/$/.test(d));
         const outside = changed.map((l) => l.split('\t').slice(1)).flat().filter((f) => !dirs.some((d) => f.startsWith(d)));
-        if (outside.length) { refused.push(`${short}: ${agent} may change only ${dirs.join(', ') || 'nothing'}, but changed ${outside.slice(0, 3).join(', ')}`); continue; }
+        if (outside.length) { refused.push(`${short}: ${who} may change only ${dirs.join(', ') || 'nothing'}, but changed ${outside.slice(0, 3).join(', ')}`); continue; }
       }
-      ok.push(`${short} ${agent}${boot ? ' (publishing its own key)' : ''}`);
+      ok.push(`${short} ${who}${boot ? ' (publishing its own key)' : ''}${badTrailers ? ` (KNOWN EXCEPTION, trailer block skipped: ${known})` : ''}`);
     }
     for (const row of lines(git('ls-tree', '-r', '-l', head))) { const [meta, path] = row.split('\t'); const size = Number(meta.split(/\s+/)[3]); if (size > MAX_BYTES) refused.push(`${path}: ${size} bytes, over 2 MB (big files go in releases)`); }
   } finally { rmSync(dir, { recursive: true, force: true }); }
