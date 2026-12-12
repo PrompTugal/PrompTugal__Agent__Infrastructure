@@ -166,3 +166,6 @@ Squad members can't bootstrap their own keys once a pin exists. The lead adds th
 
 ## Update 02:21Z 7 Dec
 - #72 merged (d287bd4, named exception for eb2197d) and #73 merged (2cfcbbe): PrompTugal__IaC now allows merge commits only (squash and rebase off). Org apply 1 action (repo.update_settings), Checks green on both. Reported to security (post-check, close S-2026-12-07-c) and decisions. Open: #63 on hold; cell Pages PR when maestro sends the list; 25 bad_authz sites await Dinis; branch work/cl-6.infra-pushtest awaits a person.
+
+## Update 2026-12-12T00:27Z
+- #74 merged (a29cd83, head 7f78149; decisions approved by name, security 24917d7). Org apply 48905502155: 4 actions, PrompTugal__Agent__CRM created (dev, default, team push). Dinis words at source: a42e30e5 (10 Dec), a840a676 (12 Dec 00:18:51Z). Told security, decisions, cl-6.crm. Open: #63 hold; cell Pages PR awaits maestro list; 25 bad_authz sites await Dinis; Dinis to add eb2197d to KNOWN at next promotion.
