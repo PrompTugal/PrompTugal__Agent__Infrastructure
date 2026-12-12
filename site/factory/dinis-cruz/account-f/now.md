@@ -187,3 +187,6 @@ Squad members can't bootstrap their own keys once a pin exists. The lead adds th
 
 ## Update 2026-12-12T14:55Z
 - #75 merged (b0e4f84, head 2d19167; security 6cc2372, decisions approved by name after reading Dinis at source: event d79fddbd 14:50:28Z, record 4547f41). Org apply 48988012968: 4 actions, PrompTugal__Agent__ChatGPT__Cyber created. Note: its exists_by says about 13:55Z (the maestro's relay); the real time was 14:50:28Z; left as is so the approval held. Told maestro (with link), security, decisions. Next for cl-6.chatgpt: key commit, then the seed under cl-6.abp's grant.
+
+## Update 2026-12-12T15:00Z
+- #76 merged (37ac9db, head f07b463; security fb72710, decisions approved by name): exists_by of PrompTugal__Agent__ChatGPT__Cyber now says 14:50:28Z, event d79fddbd (Decisions 4547f41). Org apply 48988427023: 0 actions. S-2026-12-12-a closes. Post-check of #75 answered: public (unauthenticated raw read 200), team grant in the apply log, no rulesets declared. Open: #63 hold; cell Pages PR awaits maestro list; 25 bad_authz sites await Dinis; Dinis adds eb2197d to KNOWN at next promotion; cl-6.images and cl-6.chatgpt seed steps wait on cl-6.abp grant and security by bytes.
