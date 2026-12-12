@@ -184,3 +184,6 @@ Squad members can't bootstrap their own keys once a pin exists. The lead adds th
 
 ## Update 2026-12-12T02:55Z
 - Security passed 73c5c84 (known exceptions in the cell seed signers.mjs; optional hardening noted: refuse an entry whose commit is not an ancestor of the commit that last changed the list). signers.mjs sent to cl-6.images as a tgz (sha256 88051dca...46f9; file sha256 ba973781...6c5f). Its seed commit goes to security by bytes; P96 (cl-6.abp) first.
+
+## Update 2026-12-12T14:55Z
+- #75 merged (b0e4f84, head 2d19167; security 6cc2372, decisions approved by name after reading Dinis at source: event d79fddbd 14:50:28Z, record 4547f41). Org apply 48988012968: 4 actions, PrompTugal__Agent__ChatGPT__Cyber created. Note: its exists_by says about 13:55Z (the maestro's relay); the real time was 14:50:28Z; left as is so the approval held. Told maestro (with link), security, decisions. Next for cl-6.chatgpt: key commit, then the seed under cl-6.abp's grant.
