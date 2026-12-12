@@ -181,3 +181,6 @@ Squad members can't bootstrap their own keys once a pin exists. The lead adds th
 
 ## Update 2026-12-12T02:53Z
 - cl-6.images asked for a known-exceptions mechanism in the cell seed (its key commit 00280431 fails the trailer check; Security 47ae93f, Decisions 1fb8be0, option B). Done as 73c5c84: signers.mjs sha256 ba973781...6c5f, README 0bf58de7...; list at .github/ci/known-exceptions.json read at the head; tested in a scratch repo. Sent to security for a pass by bytes; the file goes to cl-6.images only after that. Note: in this sandbox git commit signing goes through the platform key unless gpg.ssh.program=ssh-keygen is set; scratch tests must set it.
+
+## Update 2026-12-12T02:55Z
+- Security passed 73c5c84 (known exceptions in the cell seed signers.mjs; optional hardening noted: refuse an entry whose commit is not an ancestor of the commit that last changed the list). signers.mjs sent to cl-6.images as a tgz (sha256 88051dca...46f9; file sha256 ba973781...6c5f). Its seed commit goes to security by bytes; P96 (cl-6.abp) first.
